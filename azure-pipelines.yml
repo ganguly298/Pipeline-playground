@@ -8,16 +8,15 @@ steps:
       displayName: 'Run a one-line script'
 
     - script: |
-      echo "I am writing a multi-line script here"
-      echo "This is the second line of the script"
-      echo "This is the third line of the script"
-      echo "present working directory is $(pwd)"
-
+        echo "I am writing a multi-line script here"
+        echo "This is the second line of the script"
+        echo "This is the third line of the script"
+        echo "present working directory is $(pwd)"
       displayName: 'Run a multi-line script'
 
     - script: |
-      echo " this is last script to run"
-      echo " all done"
+       echo " this is last script to run"
+       echo " all done"
 
       displayName: 'Final step'
 
