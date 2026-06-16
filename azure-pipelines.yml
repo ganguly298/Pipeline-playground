@@ -1,36 +1,31 @@
 trigger: none
 
 parameters:
-  - name: yourName
-    displayName: What is your name?
+  - name: yourCountry
+    displayName: In which country do you live?
     type: string
-    default: World
+    default: India
 
-  - name: shouldGreet
+  - name: ShouldGreet
     displayName: Greet you?
     type: boolean
     default: true
 
 variables:
-  - name: greeting
-    value: Hello
-
-  - name: dayOfWeek
-    value: Monday
+  - name: call
+    value: variables   
 
 pool:
   vmImage: ubuntu-latest
 
 steps:
-  - script: echo "$(greeting), ${{ parameters.yourName }}! Today is $(dayOfWeek)."
-    displayName: Greet using mixed syntax
+  - script: echo "Hello, are you from ${{ parameters.yourCountry }}?"
+    displayName: Greet using parameter
+
+  - script: echo "parameter ShouldGreet was: ${{ parameters.ShouldGreet }}"
+    displayName: Show parameter value
 
   - script: |
-      echo "Parameter shouldGreet was: ${{ parameters.shouldGreet }}"
-      echo "Variable greeting was:    $(greeting)"
-    displayName: Show the difference
-
-  - script: 'echo "MY_NAME from env was: $MY_NAME"'
-    displayName: Read from env var
-    env:
-      MY_NAME: ${{ parameters.yourName }}
+     echo "MY_COUNTRY from env was: $MY_COUNTRY"
+     echo "i am learning about variables and parameters"
+     echo "this is varaible:  $(call) and this is parameter: ${{ parameters.yourCountry }}"
