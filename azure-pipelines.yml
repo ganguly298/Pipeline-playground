@@ -30,7 +30,7 @@ steps:
       echo "Variable greeting was:    $(greeting)"
     displayName: Show the difference
 
-  - script: echo "MY_NAME from env was: $MY_NAME"
+  - script: 'echo "MY_NAME from env was: $MY_NAME"'
     displayName: Read from env var
     env:
       MY_NAME: ${{ parameters.yourName }}
