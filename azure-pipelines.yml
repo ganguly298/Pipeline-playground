@@ -1,35 +1,36 @@
 trigger: none
 
-parameters:
-  - name: failOnPurpose
-    displayName: Make step 2 fail?
-    type: boolean
-    default: false
-
 pool:
   vmImage: ubuntu-latest
 
 steps:
-  - script: echo "Step 1 - always runs"
-    displayName: Step 1
+  - script: echo "Plain script step"
+    displayName: Plain script
 
-  - script: |
-      if [ "${{ parameters.failOnPurpose }}" = "True" ]; then
-        echo "Failing on purpose..."
-        exit 1
-      else
-        echo "Step 2 succeeded"
-      fi
-    displayName: Step 2 (may fail)
+  - task: Bash@3
+    displayName: Bash@3 task with options
+    inputs:
+      targetType: inline
+      script: |
+        echo "I am a Bash task"
+        echo "I have a working directory option:"
+        pwd
+      workingDirectory: $(System.DefaultWorkingDirectory)
 
-  - script: echo "Step 3 - only runs if Step 2 succeeded"
-    displayName: Step 3 - on success
-    condition: succeeded()
+  - task: PowerShell@2
+    displayName: PowerShell@2 task
+    inputs:
+      targetType: inline
+      pwsh: true
+      script: |
+        Write-Host "I am running PowerShell on Linux"
+        Write-Host "Variables: $env:AGENT_OS"
 
-  - script: echo "Step 4 - only runs if any previous step failed"
-    displayName: Step 4 - on failure
-    condition: failed()
+  - script: echo "I am an artifact" > hello.txt
+    displayName: Create a fake artifact
 
-  - script: echo "Step 5 - runs no matter what (cleanup-like)"
-    displayName: Step 5 - always
-    condition: always()
+  - task: PublishBuildArtifacts@1
+    displayName: Publish hello.txt as an artifact
+    inputs:
+      pathToPublish: hello.txt
+      artifactName: my-first-artifact
