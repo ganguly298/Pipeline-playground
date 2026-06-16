@@ -1,0 +1,36 @@
+trigger: none
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - script: echo "Plain script step"
+    displayName: Plain script
+
+  - task: Bash@3
+    displayName: Bash@3 task with options
+    inputs:
+      targetType: inline
+      script: |
+        echo "I am a Bash task"
+        echo "I have a working directory option:"
+        pwd
+      workingDirectory: $(System.DefaultWorkingDirectory)
+
+  - task: PowerShell@2
+    displayName: PowerShell@2 task
+    inputs:
+      targetType: inline
+      pwsh: true
+      script: |
+        Write-Host "I am running PowerShell on Linux"
+        Write-Host "Variables: $env:AGENT_OS"
+
+  - script: echo "I am an artifact" > hello.txt
+    displayName: Create a fake artifact
+
+  - task: PublishBuildArtifacts@1
+    displayName: Publish hello.txt as an artifact
+    inputs:
+      pathToPublish: hello.txt
+      artifactName: my-first-artifact

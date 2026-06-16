@@ -1,0 +1,35 @@
+trigger: none
+
+parameters:
+  - name: failOnPurpose
+    displayName: Make step 2 fail?
+    type: boolean
+    default: false
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - script: echo "Step 1 - always runs"
+    displayName: Step 1
+
+  - script: |
+      if [ "${{ parameters.failOnPurpose }}" = "True" ]; then
+        echo "Failing on purpose..."
+        exit 1
+      else
+        echo "Step 2 succeeded"
+      fi
+    displayName: Step 2 (may fail)
+
+  - script: echo "Step 3 - only runs if Step 2 succeeded"
+    displayName: Step 3 - on success
+    condition: succeeded()
+
+  - script: echo "Step 4 - only runs if any previous step failed"
+    displayName: Step 4 - on failure
+    condition: failed()
+
+  - script: echo "Step 5 - runs no matter what (cleanup-like)"
+    displayName: Step 5 - always
+    condition: always()

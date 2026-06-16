@@ -1,0 +1,17 @@
+trigger: none
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - script: echo "Step 1 - I am running on a cloud machine"
+    displayName: First step
+
+  - script: |
+      echo "Step 2 - multi line script"
+      echo "Current folder: $PWD"
+      ls
+    displayName: List files
+
+  - script: echo "Step 3 - all done"
+    displayName: Last step

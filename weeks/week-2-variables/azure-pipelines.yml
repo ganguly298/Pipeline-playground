@@ -1,0 +1,36 @@
+trigger: none
+
+parameters:
+  - name: yourName
+    displayName: What is your name?
+    type: string
+    default: World
+
+  - name: shouldGreet
+    displayName: Greet you?
+    type: boolean
+    default: true
+
+variables:
+  - name: greeting
+    value: Hello
+
+  - name: dayOfWeek
+    value: Monday
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - script: echo "$(greeting), ${{ parameters.yourName }}! Today is $(dayOfWeek)."
+    displayName: Greet using mixed syntax
+
+  - script: |
+      echo "Parameter shouldGreet was: ${{ parameters.shouldGreet }}"
+      echo "Variable greeting was:    $(greeting)"
+    displayName: Show the difference
+
+  - script: echo "MY_NAME from env was: $MY_NAME"
+    displayName: Read from env var
+    env:
+      MY_NAME: ${{ parameters.yourName }}

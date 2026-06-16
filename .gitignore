@@ -1,0 +1,7 @@
+# Local junk
+*.zip
+*.log
+**/bin/
+**/obj/
+.vs/
+.vscode/
