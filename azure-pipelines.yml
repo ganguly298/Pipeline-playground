@@ -1,17 +1,23 @@
 trigger: none
 
 pool:
-  vmImage: ubuntu-latest
+  vmImage: 'ubuntu-latest'
 
-steps:
-  - script: echo "Step 1 - I am running on a cloud machine"
-    displayName: First step
+steps: 
+    - script: echo "hello world"
+      displayName: 'Run a one-line script'
 
-  - script: |
-      echo "Step 2 - multi line script"
-      echo "Current folder: $PWD"
-      ls
-    displayName: List files
+    - script: |
+      echo "I am writing a multi-line script here"
+      echo "This is the second line of the script"
+      echo "This is the third line of the script"
+      echo "present working directory is $(pwd)"
 
-  - script: echo "Step 3 - all done"
-    displayName: Last step
+      displayName: 'Run a multi-line script'
+
+    - script: |
+      echo " this is last script to run"
+      echo " all done"
+
+      displayName: 'Final step'
+
