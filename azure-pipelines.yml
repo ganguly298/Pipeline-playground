@@ -1,31 +1,35 @@
 trigger: none
 
 parameters:
-  - name: yourCountry
-    displayName: In which country do you live?
-    type: string
-    default: India
-
-  - name: ShouldGreet
-    displayName: Greet you?
+  - name: failOnPurpose
+    displayName: Make step 2 fail?
     type: boolean
-    default: true
-
-variables:
-  - name: call
-    value: variables   
+    default: false
 
 pool:
-  vmImage: windows-latest
+  vmImage: ubuntu-latest
 
 steps:
-  - script: echo "Hello, are you from ${{ parameters.yourCountry }}?"
-    displayName: Greet using parameter
-
-  - script: 'echo "parameter ShouldGreet was: ${{ parameters.ShouldGreet }}"'
-    displayName: Show parameter value
+  - script: echo "Step 1 - always runs"
+    displayName: Step 1
 
   - script: |
-     echo "MY_COUNTRY from env was: $MY_COUNTRY"
-     echo "i am learning about variables and parameters"
-     echo "this is varaible:  $(call) and this is parameter: ${{ parameters.yourCountry }}"
+      if [ "${{ parameters.failOnPurpose }}" = "True" ]; then
+        echo "Failing on purpose..."
+        exit 1
+      else
+        echo "Step 2 succeeded"
+      fi
+    displayName: Step 2 (may fail)
+
+  - script: echo "Step 3 - only runs if Step 2 succeeded"
+    displayName: Step 3 - on success
+    condition: succeeded()
+
+  - script: echo "Step 4 - only runs if any previous step failed"
+    displayName: Step 4 - on failure
+    condition: failed()
+
+  - script: echo "Step 5 - runs no matter what (cleanup-like)"
+    displayName: Step 5 - always
+    condition: always()
