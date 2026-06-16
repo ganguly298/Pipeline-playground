@@ -16,13 +16,13 @@ variables:
     value: variables   
 
 pool:
-  vmImage: ubuntu-latest
+  vmImage: windows-latest
 
 steps:
   - script: echo "Hello, are you from ${{ parameters.yourCountry }}?"
     displayName: Greet using parameter
 
-  - script: echo "parameter ShouldGreet was: ${{ parameters.ShouldGreet }}"
+  - script: 'echo "parameter ShouldGreet was: ${{ parameters.ShouldGreet }}"'
     displayName: Show parameter value
 
   - script: |
