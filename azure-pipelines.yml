@@ -26,6 +26,7 @@ steps:
         Get-content hello.txt
         echo " Content should appear befor this line"
         echo " ================= "
+      workingDirectory: $(System.DefaultWorkingDirectory)
 
   - script: echo " Hey this is the script for artifact" > art.txt
     displayName: "writing an artifact"
@@ -33,7 +34,7 @@ steps:
   - task: PublishBuildArtifacts@1
     displayName: Publising artifact
     inputs:
-      TargetPath: art.txt
+      PathtoPublish: art.txt
       ArtifactName: this-artifact
         
 
