@@ -23,7 +23,7 @@ steps:
       targetType: inline
       script: |
         echo " this is powershell script" > hello.txt
-        Get-content hello.txt
+        Get-content "$pwd/hello.txt"
         echo " Content should appear befor this line"
         echo " ================= "
       workingDirectory: $(System.DefaultWorkingDirectory)
