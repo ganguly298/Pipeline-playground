@@ -22,8 +22,8 @@ steps:
       pwsh: true
       targetType: inline
       script: |
-        echo " this is powershell script" > hello.txt
-        Get-content "$pwd/hello.txt"
+        echo " this is powershell script" 
+        Get-content scripts/note.txt
         echo " Content should appear befor this line"
         echo " ================= "
       workingDirectory: $(System.DefaultWorkingDirectory)
