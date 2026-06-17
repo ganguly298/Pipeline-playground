@@ -24,6 +24,17 @@ steps:
       script: |
         echo " this is powershell script" > hello.txt
         Get-content hello.txt
+        echo " Content should appear befor this line"
+        echo " ================= "
+
+  - script: echo " Hey this is the script for artifact" > art.txt
+    displayName: "writing an artifact"
+
+  - task: PublishBuildArtifacts@1
+    displayName: Publising artifact
+    inputs:
+      TargetPath: art.txt
+      ArtifactName: this-artifact
         
 
 
