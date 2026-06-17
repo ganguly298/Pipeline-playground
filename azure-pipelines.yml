@@ -1,36 +1,29 @@
 trigger: none
 
-pool:
-  vmImage: ubuntu-latest
+pool: 
+  vmImage: Windows-latest
 
 steps:
-  - script: echo "Plain script step"
-    displayName: Plain script
+  - script: echo "this is the plain script"
+    displayName: Planin script
 
   - task: Bash@3
-    displayName: Bash@3 task with options
+    displayName: This is a bash task
     inputs:
       targetType: inline
       script: |
-        echo "I am a Bash task"
-        echo "I have a working directory option:"
-        pwd
+       echo " Hi this is my first Bash task"
+       echo " i am leraning to write a task under Pipeline"
       workingDirectory: $(System.DefaultWorkingDirectory)
 
   - task: PowerShell@2
-    displayName: PowerShell@2 task
+    displayName: This is Powershell task
     inputs:
-      targetType: inline
       pwsh: true
+      targetType: inline
       script: |
-        Write-Host "I am running PowerShell on Linux"
-        Write-Host "Variables: $env:AGENT_OS"
+        echo " this is powershell script" > hello.txt
+        Get-content hello.txt
+        
 
-  - script: echo "I am an artifact" > hello.txt
-    displayName: Create a fake artifact
 
-  - task: PublishBuildArtifacts@1
-    displayName: Publish hello.txt as an artifact
-    inputs:
-      pathToPublish: hello.txt
-      artifactName: my-first-artifact
